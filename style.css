@@ -1,6 +1,6 @@
 :root{
     --text-color: #1a1c20;
-    --link-color: #4a76ee;
+    --link-color: #4b78f3;
     --background-color: #eeeff1;
 }
 
@@ -54,4 +54,70 @@ nav .right a:last-child{
 
 nav .right a:span{
     margin-left: 5px;
+}
+
+/* Section_1: Hero Section */
+.hero{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding: 0 50px;
+    margin: 50px 0;
+    gap: 40px;
+}
+
+.hero .text{
+    flex: 5;
+}
+
+.hero .image{
+    flex: 2;
+
+}
+
+.hero .text .h1{
+font-size: 42px;
+}
+
+.hero .links a{
+    display: inline-block;
+    padding: 5px 10px;
+    margin-right: 10px;
+    margin-bottom: 10px;
+    border: 2px solid #4b78f3;
+    border-radius: 5px;
+}
+
+.hero .links a:hover{
+    color: var(--text-color);
+}
+
+.hero .image img{
+    height:250px; 
+    width:250px;
+    border-radius: 120px;
+}
+@media screen and (max-width: 550px){
+    /* NAVBAR */
+    nav{
+        padding: 0 20px;
+    }
+
+    nav .right a{
+        font-size: 22px;
+    }
+
+    nav .right a:last-child{
+        color: var(--text-color);
+        background-color: transparent;
+        padding: 0;
+    }
+
+    nav .right a span{
+        display:none;
+    }
+    
+    section{
+        display: inline;
+    }
 }
