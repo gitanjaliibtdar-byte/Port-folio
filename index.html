@@ -28,7 +28,7 @@
                 <span>LinkedIn</span>
             </a>
 
-            <a href="mailto:gitanjaliibitdar@gmail.com" target="_blank" rel="noopener noreferrer">
+            <a href="mailto:gitanjaliibitdar@gmail.com" rel="noopener noreferrer">
                <i class="fa-regular fa-envelope"></i>
                 <span>Email</span>
             </a>
@@ -40,7 +40,7 @@
         <section class="hero">
 
             <div class="text">
-            <h1>Hii, I'm Gitanjali👋</h1>
+            <h1>Hi, I'm Gitanjali👋</h1>
             <h2>Aspiring & passionate Web Developer</h2>
             <p> I am a dedicated Information Technology student with a strong interest in software development and emerging technologies.
                 My learning journey focuses on building a solid technical foundation,
@@ -54,16 +54,15 @@
                 <i class="fa-duotone fa-solid fa-graduation-cap"></i>
                 <span>education</span>
                 </a>
-            </div>
+            
 
-            <div class="links">
                 <a href="#skills">
                 <i class="fa-sharp-duotone fa-solid fa-code"></i>
                 <span>skills</span>
                 </a>
-            </div>
+            
 
-            <div class="links">
+            
                 <a href="#contact">
                 <i class="fa-duotone fa-solid fa-circle-user"></i>
                 <span>contact</span>
@@ -71,21 +70,87 @@
             </div>
 
             <div class="image">
-                <img src="anu.jpeg" alt="gitanjali">
+                <img src="images/anu.jpeg" alt="gitanjali">
             </div>
 
         </section>
     <!-- education section -->
-        <section id="education">
-
+        <section class="education">
+        <h2>Education</h2>
+        <h3>Diploma in Information Technology </h3>
+            <h3>Government Polytechnic, Kolhapur Maharashtra, India.</h3>
+            <p>Academic Background:  Information Technology.<br>
+            Focus Areas:   Programming, Web Development, Database Systems, Software Development</p>
         </section>
     <!-- skills section -->
-        <section id="skills">
-
+        <section class="skills">
+        <h2>Skills</h2>
+        <p>Technologies and tools I'm learning and working with to build responsive,
+            accessible, and user-friendly digital experiences.</p>
+          
+            <div class="cells">
+               <div class="cells">
+        <div class="cell">
+          <img src="images/html-logo.webp" alt="html logo">
+          <span>HTML</span>
+        </div>
+        
+        <div class="cell">
+          <img src="images/css-logo.webp" alt="css logo">
+          <span>CSS</span>
+        </div>
+        
+        <div class="cell">
+          <img src="images/javascript-logo.webp" alt="javascript logo">
+          <span>JavaScript</span>
+        </div>
+        
+        <div class="cell">
+          <img src="images/node-logo.webp" alt="node logo">
+          <span>Node.js</span>
+        </div>
+        
+            </div>
         </section>
     <!-- contact section -->
-        <section id="contact">
+        <section id="contact" class="contact-section">
+         <h2>Let's connect</h2>
+         <div class="group">
+            <form>
+              <label for="name">Your Name:</label>
+              <input
+              type="text"
+              id="name"
+              name="name"
+              required
+              minlength="2"
+              placeholder="Enter name"
+              autocomplete="name"><br><br>
+            
+              <label for="email">Email Address:</label>
+              <input
+              type="email"
+              id="email"
+              required
+              placeholder="abc@gmail.com"
+              autocomplete="email">
+              <br><br>
 
+              <label for="subject">Subject:</label>
+              <input
+              type="text"
+              placeholder="Enter subject"
+              required
+              >
+            <br><br>
+
+            <h3>Message:</h3>
+             <textarea name="message" rows="10" cols="30"></textarea>
+             <br><br>
+             <input class=button type="submit">
+
+            </form>
+            </div>
         </section>
      </main>
 
