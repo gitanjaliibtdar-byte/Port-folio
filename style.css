@@ -59,6 +59,7 @@ nav .right a span{
 /* Section_1: Hero Section */
 .hero{
     display:grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(240px, 1fr);
     justify-content:space-between;
     align-items:center;
     padding: 60px 10%;
@@ -92,7 +93,6 @@ font-size: clamp(2,5rem, 5vw, 4rem);
 .hero .links{
   display: flex;
   gap: 16px;
-  margin-top: 24px;
 }
 
 .hero .links a {
