@@ -59,15 +59,21 @@ nav .right a span{
 
 /* Section_1: Hero Section */
 .hero{
-    display:flex;
-    flex-wrap: wrap;
-    flex-direction: row;
-    justify-content:flex-start;
+   display: flex;
+    justify-content: space-between;
     align-items: center;
-    padding: 50px 10%;
-    margin: 0 auto;
-    max-width: 1200px;
-    gap: 10px;
+    gap: 50px;
+
+    max-width: 1100px;
+    margin: 60px auto;
+    padding: 30px;  
+}
+
+.hero-content{
+   flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
 }
 
 .hero .text{
@@ -76,42 +82,49 @@ nav .right a span{
 }
 
 .hero .text h1{
-font-size: clamp(2,5rem, 5vw, 4rem);
+  font-size: 42px;
+  margin-bottom: 15px;
 }
 
 
 .hero .text h2 {
-  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  font-size: 24px;
+  margin-bottom: 15px;
 }
 
 .hero .text p {
-  font-size: 1.1rem;
-  line-height: 1.6;
+  font-size: 17px;
+  line-height: 1.7;
 }
 
 .hero .links{
   display: flex;
-  align-items: baseline;
-  gap: 16px;
+  gap: 20px;
+  flex-wrap: wrap;
 }
 
 .hero .links a {
-  padding: 8px 12px;
-  border: 2px solid var(--link-color);
-  border-radius: 5px;
+  text-decoration: none;
+  color: #6c3ce9;
+  font-weight: 600;
 }
 
 .hero .links a:hover{
     color: var(--text-color);
 }
 
-.hero .image img{
+.hero .image{
+   flex: 1;
     display: flex;
-    flex-grow: 1;
-    height:350px; 
-    width:350px;
-    border-radius: 50%;
-    justify-content: right;
+    justify-content: center;
+}
+
+.hero .image img{
+   width: 100%;
+    max-width: 350px;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 50%; 
 }
 
 /*SECTION 4: Skills*/
@@ -188,32 +201,42 @@ margin-bottom: 100px;
 
 /*SECTION 5: Projects */
 
-.projects .col .card{
-  display: flex;
-  flex-wrap: wrap;
-  flex-direction: row;
-  color: var(--text-color);
-  justify-content:start;
-  margin: 10px;
-  border: 1.5px solid #ccc;
-  width: 400px;
-  box-shadow: 10px 10px 5px lightblue;
+.projects{
+color: var(--text-color);
+padding: 0 50px;
+margin-bottom: 100px;
 }
 
-.projects .col .card:hover{
-  border: 1.5px solid #777;
+.projects h2{
+  font-size: 30px;
+  text-align: center;
 }
 
-.projects .card img{
+.col{
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 25px;
+  padding: 25px;
+  justify-content: center;
+  align-items: center;
+}
+.card{
+   padding:25px;
+    background: white;
+    border-radius: 15px;
+    width: 350px;
+    box-shadow: 0 6px 20px #00000010;
+    transition: transform 0.3s ease;  
+}
+
+.card:hover{
+ transform: translateY(-8px);
+}
+
+.card img{
   height: 250px;
   width: 300px;
   object-fit: contain;
-
-}
-
-.projects .card .card-body{
-  padding: 15px;
-  text-align: center;
 }
 
 /* SECTION 4: Contact */
@@ -274,7 +297,41 @@ margin-bottom: 100px;
 }
 
 /*layout styling*/
-@media screen and (max-width: 600px){
+@media (max-width: 1500px){
+    .col{
+      grid-template-columns: repeat(3,1fr);
+      justify-content: center;
+    }
+
+  }
+
+@media (max-width: 1120px){
+    .col{
+      grid-template-columns: repeat(2,1fr);
+      justify-content: center;
+    }
+
+  }
+
+
+  
+ @media screen and (max-width:900px){
+  .hero {
+    text-align: center;
+  }
+
+  .hero .links {
+    justify-content: center;
+  }
+
+  .hero .image img {
+    width: min(300px, 70vw);
+  }
+
+  
+}
+
+@media (max-width: 700px){
     /* NAVBAR */
     nav{
         padding: 0 20px;
@@ -293,10 +350,34 @@ margin-bottom: 100px;
     nav .right a span{
         display:none;
     }
+   
 
+    .hero {
+        flex-direction: column;
+        gap: 30px;
+        margin: 20px auto;
+        padding: 20px;
+    }
+
+    .hero-text h1 {
+        font-size: 32px;
+    }
+
+    .hero-text h2 {
+        font-size: 20px;
+    }
+
+    .hero-image img {
+        max-width: 280px;
+    }
+
+    /*--cards--*/
+    .col{
+      grid-template-columns: 1fr;
+    }
 }
-    
-    @media (max-width: 450px) {
+  
+   @media screen and (max-width: 450px) {
     .hero{
         text-align: center;
     }
@@ -318,20 +399,5 @@ margin-bottom: 100px;
   .links {
     justify-content: center;
   }
+
   }
-
-
-    @media (max-width: 800px) {
-  .hero {
-    text-align: center;
-  }
-
-  .hero .links {
-    justify-content: center;
-  }
-
-  .hero .image img {
-    width: min(300px, 70vw);
-  }
-}
-
