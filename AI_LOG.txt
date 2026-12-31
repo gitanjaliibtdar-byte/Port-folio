@@ -1,0 +1,203 @@
+AI_PROMPTS:
+
+PROMPT USED:
+I'm developing a responsive portfolio website using HTML5 and CSS3.
+
+I have a section containing:
+
+- A text area with introduction and description
+- A profile image
+- Social media links
+
+Requirements:
+
+- On laptop and desktop, text should appear on the left and image on the right.
+- Social links should appear below the text.
+- On mobile, elements should stack vertically.
+- The layout should look professional and maintain proper spacing.
+
+Please suggest a suitable Flexbox structure and beginner-friendly CSS. Explain the important properties. Do not assume or require my existing source code.
+
+RESULT:
+I remember your portfolio layout problem. You wanted:
+- Text and introduction on the left.
+- Profile image on the right.
+- Education, Skills, and Contact links below the text.
+- A responsive layout for laptop, tablet, and mobile.
+From your earlier layout, the main issue seemed to be how your elements were arranged inside the Flexbox containers, not that you don't know CSS.
+1. Why your layout becomes wrong
+Imagine your HTML is structured like this:
+<div class="hero">
+    <div class="intro">Introduction text</div>
+    <div class="profile">Profile image</div>
+    <div class="links">Education | Skills | Contact</div>
+</div>
+
+
+And your CSS:
+.hero {
+    display: flex;
+    justify-content: space-between;
+}
+
+
+Flexbox treats the three direct children as separate items.
+Incorrect arrangement
+Text
+
+Image
+
+Links
+
+
+All three are separate flex items in the same row.
+This is why your links can appear as a third column instead of below your introduction.
+2. The correct arrangement
+You need to group your introduction and links together.
+<div class="hero">
+
+    <div class="hero-content">
+
+        <div class="intro">
+            Introduction text
+        </div>
+
+        <div class="links">
+            Education | Skills | Contact
+        </div>
+
+    </div>
+
+    <div class="profile">
+        Profile image
+    </div>
+
+</div>
+
+
+Now Flexbox sees only two main children:
+- hero-content
+- profile
+Correct arrangement
+Text
+
+Introduction
+
+Education · Skills · Contact
+
+Profile image
+
+
+Two main columns, with text and links grouped together.
+
+2ND PROMPT:
+if same situation in grid then?
+
+
+RESULT:
+
+Good question! If the same situation occurs with CSS Grid, the solution is slightly different from Flexbox.
+
+The main concept is: Grid arranges elements into rows and columns, so you need to define which elements belong in each column.
+
+1. Incorrect HTML structure
+Suppose you write:
+
+<section class="hero">
+    <div class="intro">Introduction text</div>
+
+    <div class="profile">
+        <img src="profile.jpg" alt="My photo">
+    </div>
+
+    <div class="links">
+        Education | Skills | Contact
+    </div>
+</section>
+
+And CSS:
+
+.hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+Grid automatically places items in order.
+
+Automatic Grid placement
+
+Introduction
+
+Profile image
+
+Social links
+
+Empty cell
+
+Grid fills the first row, then moves to the second row.
+Your links appear in the second row instead of below your introduction.
+
+2. Correct structure using Grid
+You can use the same nested HTML structure as Flexbox:
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <div class="intro">
+            <h1>Hello, I'm Gitanjali</h1>
+            <p>I'm an IT student and web developer.</p>
+        </div>
+
+        <div class="links">
+            <a href="#">Education</a>
+            <a href="#">Skills</a>
+            <a href="#">Contact</a>
+        </div>
+
+    </div>
+
+    <div class="profile">
+        <img src="profile.jpg" alt="My photo">
+    </div>
+
+</section>
+
+CSS
+.hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 40px;
+}
+
+.hero-content {
+    display: grid;
+    gap: 25px;
+}
+
+.profile img {
+    width: 100%;
+    max-width: 350px;
+    border-radius: 20px;
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+    .hero {
+        grid-template-columns: 1fr;
+    }
+}
+
+3. How Grid understands this structure
+Desktop: 2 columns
+
+Hero content
+
+Introduction + links
+
+Profile image
+
+Hero content and image are separate Grid items. Inside hero-content, another Grid arranges text and links vertically.
