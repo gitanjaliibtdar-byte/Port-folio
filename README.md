@@ -45,7 +45,7 @@ portfolio/
 
     Run Locally
 1. Clone the repository:
-   git clone https://github.com/YOUR-USERNAME/YOUR-REPOSITORY.git
+   git clone https://github.com/gitanjaliibtdar-byte/Port-folio.git
 2. Open the project folder.
 3. Open index.html in a browser. You can also use a local development server, such as the Live Server extension in Visual Studio Code.
 Education
